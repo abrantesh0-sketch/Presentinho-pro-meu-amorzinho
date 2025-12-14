@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presentinho 💜</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #c7b3e6, #ffffff);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #4a2c6b;
+}
+
+.card {
+  background: white;
+  width: 92%;
+  max-width: 520px;
+  border-radius: 22px;
+  padding: 24px;
+  box-shadow: 0 20px 40px rgba(120,80,160,.25);
+  text-align: center;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+h1, h2 {
+  color: #7a4fa3;
+}
+
+p {
+  text-align: left;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+button {
+  background: #a678d1;
+  border: none;
+  border-radius: 30px;
+  padding: 12px 22px;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  margin: 6px 0;
+  width: 100%;
+}
+
+.hidden { display: none; }
+
+.small {
+  font-size: .85rem;
+  color: #8c6bb1;
+  margin-top: 6px;
+  text-align: center;
+}
+
+/* Fogos */
+.firework {
+  position: fixed;
+  width: 6px;
+  height: 6px;
+  background: #a678d1;
+  border-radius: 50%;
+  animation: explode 1.2s ease-out infinite;
+}
+
+@keyframes explode {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(15); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+<div class="card">
+
+<!-- PRESENTE -->
+<div id="gift">
+  <h1>Oia, um presentinho 🎁</h1>
+  <button onclick="openGift()">Abrir</button>
+</div>
+
+<!-- TEXTO -->
+<div id="home" class="hidden">
+  <h1>Textinho pro meu amorzinho</h1>
+
+  <h2>Vce é a minha vida por</h2>
+  <p id="counter" style="text-align:center;font-weight:bold;"></p>
+
+  <p>
+    Meu amor, desde o dia em que a gente se conheceu, eu nunca mais fui triste ao seu lado.
+    Há 8 meses atrás, nunca imaginei que eu iria conhecer alguém tão especial pra mim igual vce,
+    te agradeço por ser essa garota que eu amo tanto, que se preocupa comigo, faz presentinhos pra me agradar
+    (Adoro, rs), que me conhece mais do que qualquer pessoa, talvez vce me conheça melhor do que minha própria família,
+    e eu amo ter vce ao meu lado.
+  </p>
+
+  <p>
+    Quero que saiba, que sempre que vce precisar de mim, eu sempre estarei lá por vce,
+    sempre vou te apoiar, e sempre estarei ao seu lado.
+  </p>
+
+  <p>
+    Esse Ano pra mim não foi um dos melhores, mas eu ganhei o melhor presente da minha vida,
+    que foi ter uma pessoa tão incrível como vce, a garota que eu durmo e acordo pensando,
+    que eu sempre falo bem, sempre elogio, sempre penso em vce quando vou pra algum lugar,
+    e eu amo isso.
+  </p>
+
+  <p>
+    Nunca vou encontrar alguém tão especial como vce,
+    que me faz tão bem igual vce me faz todos os dias,
+    eu amo simplesmente cada detalhe seu,
+    seus olhos, sorriso, voz, risada, cabelo,
+    tudo seu me encanta.
+  </p>
+
+  <p>
+    Sempre quando passo por um momento difícil, o seu abraço é o que me conforta,
+    quando te abraço, todos os problemas que eu tenha guardado na mente,
+    parece que eles simplesmente somem,
+    porque vce é o meu porto seguro.
+    Quando eu saio de algum lugar que esteja com vce,
+    a primeira coisa que eu sinto é saudades de vce, meu bem.
+  </p>
+
+  <p>
+    Pra mim, vce é a pessoa que eu mais confio,
+    que eu posso contar cada detalhe do meu dia.
+    Eu amo quando vce começa a falar sobre vários assuntos,
+    adoro quando vce me conta como foi o seu dia
+    (e as fofoquinhas tbm, rs).
+    Vce é a única pessoa que eu gosto de fazer call,
+    mesmo a maioria das vezes eu não falando nada,
+    eu amo a sensação de ouvir a sua voz,
+    pois ela me conforta.
+    Adoro ouvir seus áudios, cura todos os meus problemas.
+  </p>
+
+  <p>
+    Ebaeba, gostou do textinho meu bem?
+    Calma que tem mais hein 💜
+  </p>
+
+  <!-- 💌 Mensagem secreta -->
+  <button onclick="secret()">💌 Aperta aqui</button>
+  <p id="secretMsg" class="hidden small">
+    Se vce chegou até aqui, é pq é realmente especial pra mim.
+  </p>
+
+  <!-- 💖 Botão conforto -->
+  <button onclick="comfort()">Quando vce estiver triste</button>
+
+  <button onclick="goQuiz()">Vamo ver se vce me conhece?</button>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="hidden">
+  <h2 id="question"></h2>
+  <div id="options"></div>
+</div>
+
+<div id="wrong" class="hidden">
+  <h2>Ops… não é isso não hein</h2>
+  <button onclick="retry()">Voltar</button>
+</div>
+
+<div id="right" class="hidden">
+  <h2>Parabéns 💜</h2>
+  <p>Vce acertou em cheio!</p>
+  <button onclick="next()">Próxima</button>
+</div>
+
+<!-- FINAL -->
+<div id="end" class="hidden">
+  <h2>Vce chegou ao fim!!</h2>
+  <p style="text-align:center;font-weight:bold;">
+    Obrigado por existir.  
+    Esse presente é pequeno perto do que eu sinto por vce.
+  </p>
+</div>
+
+</div>
+
+<script>
+/* Abrir presente */
+function openGift() {
+  gift.classList.add("hidden");
+  home.classList.remove("hidden");
+  fireworks();
+}
+
+/* Fogos */
+function fireworks(){
+  for(let i=0;i<14;i++){
+    const f=document.createElement("div");
+    f.className="firework";
+    f.style.top=Math.random()*100+"vh";
+    f.style.left=Math.random()*100+"vw";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1200);
+  }
+}
+
+/* Mensagem secreta */
+function secret(){
+  secretMsg.classList.toggle("hidden");
+}
+
+/* Conforto */
+function comfort(){
+  alert("Lembra que tem alguém aqui que te ama, tá? 🤍");
+  fireworks();
+}
+
+/* Contador */
+const startDate = new Date(new Date().getFullYear(),3,9);
+function updateCounter(){
+  let diff=Math.floor((new Date()-startDate)/1000);
+  const d=Math.floor(diff/86400);
+  diff%=86400;
+  const h=Math.floor(diff/3600);
+  diff%=3600;
+  const m=Math.floor(diff/60);
+  const s=diff%60;
+  counter.innerText=`${d} dias, ${h} horas, ${m} minutos e ${s} segundos`;
+}
+setInterval(updateCounter,1000);updateCounter();
+
+/* Quiz */
+const questions=[
+{q:"Qual é o meu refrigerante favorito?",options:[{text:"Coca",correct:false},{text:"Guaraná",correct:true}]},
+{q:"Qual a minha comida favorita?",options:[{text:"Strogonoff",correct:true},{text:"Hambúrguer",correct:false}]},
+{q:"Qual a minha música favorita?",options:[{text:"Já que me ensinou a beber",correct:false},{text:"Até que durou",correct:true}]},
+{q:"Quais são os meus 2 esportes favoritos?",options:[{text:"Futebol e F1",correct:true},{text:"Basquete e Natação",correct:false}]},
+{q:"Quais são os meus jogos favoritos?",options:[
+{text:"Clash Royale, Minecraft, FIFA, Fortnite e Roblox",correct:true},
+{text:"Free Fire, COD, F1, Brawl Stars e Carros 3",correct:false}]},
+{q:"Quem é a minha melhor amiga?",options:[
+{text:"Eu",correct:true},{text:"Me",correct:true},
+{text:"Euzinha",correct:true},{text:"Eu né",correct:true}],
+extra:"É vce de qualquer jeito 💜"}
+];
+
+let current=0;
+function goQuiz(){home.classList.add("hidden");quiz.classList.remove("hidden");load();}
+function load(){
+question.innerText=questions[current].q;options.innerHTML="";
+questions[current].options.forEach(o=>{
+const b=document.createElement("button");
+b.innerText=o.text;b.onclick=()=>answer(o.correct);
+options.appendChild(b);
+});
+if(questions[current].extra){
+const s=document.createElement("div");
+s.className="small";s.innerText=questions[current].extra;
+options.appendChild(s);}
+}
+function answer(c){quiz.classList.add("hidden");(c?right:wrong).classList.remove("hidden");}
+function retry(){wrong.classList.add("hidden");quiz.classList.remove("hidden");}
+function next(){
+right.classList.add("hidden");current++;
+current>=questions.length?(end.classList.remove("hidden"),fireworks()):(quiz.classList.remove("hidden"),load());
+}
+</script>
+</body>
+</html>
